@@ -85,6 +85,8 @@
 		compatible = "simple-audio-amplifier";
 
 		enable-gpios = <&tlmm 49 GPIO_ACTIVE_HIGH>;
+		/*vcc-supply = <&pm8916_l11>; */
+		status = "okay";
 	};
 };
 
@@ -533,7 +535,6 @@
 			"AMIC1", "MIC BIAS External1",
 			"AMIC2", "MIC BIAS Internal2",
 			"AMIC3", "MIC BIAS External1";
-
 		aux-devs = <&amp>;
 
 		internal-codec-playback-dai-link@0 {
@@ -611,8 +612,12 @@
 };
 
 &wcd_codec {
+	vdd-cdc-vc-supply = <&pm8916_l11>;
+	vdd-cdc-tx-rx-cx-supply = <&pm8916_l5>;
 	qcom,hphl-jack-type-normally-open;
+	qcom,dig-codec = <&lpass_codec>;
 
 	qcom,mbhc-vthreshold-low = <75 212 525 637 700>;
 	qcom,mbhc-vthreshold-high = <62 200 462 625 700>;
+	status = "okay";
 };

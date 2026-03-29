@@ -1486,8 +1486,9 @@
 			reg = <0x0771c000 0x400>;
 
 			clocks = <&gcc GCC_ULTAUDIO_AHBFABRIC_IXFABRIC_CLK>,
-				 <&gcc GCC_CODEC_DIGCODEC_CLK>;
-			clock-names = "ahbix-clk", "mclk";
+				<&gcc GCC_ULTAUDIO_AHBFABRIC_IXFABRIC_CLK>,
+				<&gcc GCC_CODEC_DIGCODEC_CLK>;
+			clock-names = "ahbix", "ahbix-clk", "mclk";
 
 			#sound-dai-cells = <1>;
 
